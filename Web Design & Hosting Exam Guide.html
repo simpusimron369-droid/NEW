@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Design & Hosting — Complete Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f6f1;
+  --surface:#ffffff;
+  --surface2:#f2efe8;
+  --ink:#18120a;
+  --ink2:#3d3020;
+  --muted:#8a7a68;
+  --border:#e0d8cc;
+  --orange:#e85d04;
+  --blue:#1565c0;
+  --green:#1b5e20;
+  --purple:#4a148c;
+  --teal:#006064;
+  --red:#b71c1c;
+  --gold:#f9a825;
+  --code-bg:#1a1410;
+  --code-text:#a8d8a8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:15.5px;
+  line-height:1.75;
+}
+
+/* HEADER */
+header{
+  background:var(--ink);
+  color:#fff;
+  padding:0;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--orange),var(--gold),var(--orange));
+}
+.header-inner{
+  max-width:1100px;margin:0 auto;
+  padding:60px 30px 50px;
+  display:grid;grid-template-columns:1fr auto;
+  gap:20px;align-items:center;
+}
+.header-text .tag{
+  display:inline-block;
+  background:var(--orange);
+  color:#fff;
+  font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.15em;
+  padding:4px 14px;border-radius:2px;
+  margin-bottom:16px;
+}
+.header-text h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:900;line-height:1.1;
+  color:#fff;
+}
+.header-text h1 span{color:var(--gold);}
+.header-text p{color:rgba(255,255,255,.55);margin-top:12px;font-size:.95rem;}
+.header-svg{opacity:.15;}
+
+/* NAV */
+nav{
+  background:#222;
+  border-bottom:3px solid var(--orange);
+  position:sticky;top:0;z-index:200;
+  overflow-x:auto;
+}
+nav ul{
+  display:flex;list-style:none;
+  max-width:1100px;margin:0 auto;
+  padding:0 20px;
+  white-space:nowrap;
+}
+nav a{
+  display:block;
+  color:rgba(255,255,255,.5);
+  text-decoration:none;
+  font-size:.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:14px 16px;
+  border-bottom:3px solid transparent;
+  transition:all .2s;
+}
+nav a:hover{color:#fff;}
+nav a.sec-a{border-bottom-color:var(--orange);}
+nav a.sec-b{border-bottom-color:var(--blue);}
+nav a.sec-c{border-bottom-color:var(--green);}
+nav a.sec-d{border-bottom-color:var(--purple);}
+nav a.sec-e{border-bottom-color:var(--gold);}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:40px 24px 80px;}
+
+/* SECTION HEADERS */
+.section-header{
+  display:flex;align-items:center;gap:20px;
+  padding:28px 32px;
+  border-radius:8px;
+  margin-bottom:36px;
+  margin-top:60px;
+  position:relative;
+  overflow:hidden;
+}
+.section-header::before{
+  content:'';
+  position:absolute;top:0;left:0;bottom:0;width:6px;
+}
+.sh-a{background:#fff4ee;} .sh-a::before{background:var(--orange);}
+.sh-b{background:#e8f0fe;} .sh-b::before{background:var(--blue);}
+.sh-c{background:#e8f5e9;} .sh-c::before{background:var(--green);}
+.sh-d{background:#f3e5f5;} .sh-d::before{background:var(--purple);}
+.sh-e{background:#fffde7;} .sh-e::before{background:var(--gold);}
+.section-header .sec-num{
+  font-family:'Playfair Display',serif;
+  font-size:4rem;font-weight:900;
+  opacity:.12;line-height:1;flex-shrink:0;
+}
+.section-header .sec-info{}
+.section-header .sec-label{
+  font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;
+  color:var(--muted);
+}
+.section-header .sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;
+}
+.sh-a .sec-title{color:var(--orange);}
+.sh-b .sec-title{color:var(--blue);}
+.sh-c .sec-title{color:var(--green);}
+.sh-d .sec-title{color:var(--purple);}
+.sh-e .sec-title{color:#b8860b;}
+
+/* QUESTION CARDS */
+.qcard{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:28px;
+  overflow:hidden;
+  transition:transform .15s, box-shadow .15s;
+}
+.qcard:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+.qcard-head{
+  padding:16px 24px;
+  display:flex;align-items:flex-start;gap:14px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface2);
+}
+.qn{
+  font-family:'Playfair Display',serif;
+  font-weight:900;
+  font-size:1.3rem;
+  flex-shrink:0;
+  line-height:1.2;
+  min-width:32px;
+}
+.qa-a .qn{color:var(--orange);}
+.qa-b .qn{color:var(--blue);}
+.qa-c .qn{color:var(--green);}
+.qa-d .qn{color:var(--purple);}
+.qa-e .qn{color:#b8860b;}
+
+.qtitle{font-weight:700;font-size:1rem;color:var(--ink);}
+.qbody{padding:22px 26px;}
+.qbody p{margin-bottom:12px;color:var(--ink2);}
+
+/* MCQ specific */
+.mcq-options{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;margin:14px 0;
+}
+.mcq-opt{
+  padding:10px 14px;border-radius:6px;
+  background:var(--surface2);
+  border:1.5px solid var(--border);
+  font-size:.9rem;color:var(--ink2);
+  display:flex;align-items:center;gap:8px;
+}
+.mcq-opt.correct{
+  background:#e8f5e9;
+  border-color:#2e7d32;
+  color:#1b5e20;font-weight:700;
+}
+.mcq-opt .opt-letter{
+  width:22px;height:22px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;
+  flex-shrink:0;
+  background:var(--border);color:var(--ink2);
+}
+.mcq-opt.correct .opt-letter{background:#2e7d32;color:#fff;}
+.ans-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#e8f5e9;color:#1b5e20;
+  border:1px solid #2e7d32;
+  padding:5px 14px;border-radius:4px;
+  font-weight:700;font-size:.85rem;
+  margin-top:8px;
+}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;margin:14px 0;}
+table{width:100%;border-collapse:collapse;font-size:.88rem;}
+th{background:var(--ink);color:#fff;
+  font-weight:700;font-size:.75rem;text-transform:uppercase;
+  letter-spacing:.06em;padding:10px 13px;text-align:left;}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:top;}
+tr:nth-child(even) td{background:var(--surface2);}
+tr:hover td{background:#fef9f0;}
+
+/* CODE BLOCKS */
+.code-block{
+  background:var(--code-bg);
+  color:var(--code-text);
+  font-family:'Fira Code',monospace;
+  font-size:.82rem;line-height:1.7;
+  padding:20px 22px;
+  border-radius:6px;
+  margin:14px 0;
+  overflow-x:auto;
+  white-space:pre;
+  position:relative;
+}
+.code-label{
+  position:absolute;top:8px;right:12px;
+  background:rgba(255,255,255,.1);
+  color:rgba(255,255,255,.5);
+  font-size:.65rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:2px 8px;border-radius:3px;
+}
+.kw{color:#f92672;}
+.tag-c{color:#66d9ef;}
+.attr{color:#a6e22e;}
+.val{color:#e6db74;}
+.com{color:#75715e;}
+.str{color:#e6db74;}
+.num{color:#ae81ff;}
+.fn{color:#a6e22e;}
+
+code{
+  background:rgba(232,93,4,.1);color:var(--orange);
+  font-family:'Fira Code',monospace;
+  padding:1px 6px;border-radius:3px;font-size:.85em;
+}
+
+/* LISTS */
+.qbody ul,.qbody ol{padding-left:20px;margin:10px 0;}
+.qbody li{margin-bottom:7px;color:var(--ink2);}
+.qbody li::marker{color:var(--orange);}
+
+/* CALLOUTS */
+.callout{
+  padding:14px 18px;border-radius:6px;margin:12px 0;
+  font-size:.93rem;
+}
+.callout-info{background:#e3f2fd;border-left:4px solid var(--blue);color:#0d47a1;}
+.callout-tip{background:#e8f5e9;border-left:4px solid var(--green);color:#1b5e20;}
+.callout-warn{background:#fff8e1;border-left:4px solid var(--gold);color:#e65100;}
+.callout strong{font-weight:700;}
+
+/* BADGES */
+.badge{
+  display:inline-block;padding:2px 9px;border-radius:20px;
+  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:2px;
+}
+.b-orange{background:#fff4ee;color:var(--orange);border:1px solid #ffccaa;}
+.b-blue{background:#e8f0fe;color:var(--blue);border:1px solid #90caf9;}
+.b-green{background:#e8f5e9;color:var(--green);border:1px solid #a5d6a7;}
+.b-purple{background:#f3e5f5;color:var(--purple);border:1px solid #ce93d8;}
+.b-teal{background:#e0f7fa;color:var(--teal);border:1px solid #80deea;}
+
+/* SVG diagrams */
+.img-block{display:flex;flex-direction:column;align-items:center;margin:16px 0;}
+.img-block svg{max-width:100%;border-radius:8px;}
+.img-cap{margin-top:8px;font-size:.82rem;font-style:italic;color:var(--muted);text-align:center;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;}
+@media(max-width:600px){
+  .two-col{grid-template-columns:1fr;}
+  .mcq-options{grid-template-columns:1fr;}
+  .header-inner{grid-template-columns:1fr;}
+  .header-svg{display:none;}
+  .qbody{padding:16px;}
+}
+
+/* DIFF TABLE */
+.diff-table{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:16px;margin:14px 0;
+}
+.diff-col{
+  background:var(--surface2);border-radius:6px;
+  padding:16px;border:1px solid var(--border);
+}
+.diff-col h4{font-size:.85rem;font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid;}
+@media(max-width:600px){.diff-table{grid-template-columns:1fr;}}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:36px 20px;
+  background:var(--ink);color:rgba(255,255,255,.4);
+  font-size:.82rem;font-family:'Fira Code',monospace;
+}
+footer span{color:var(--orange);}
+
+/* practical output box */
+.output-box{
+  background:#0a1628;border:1px solid #1e3a5f;
+  border-radius:6px;padding:16px 18px;margin:12px 0;
+}
+.output-box .out-label{
+  color:#4fc3f7;font-size:.7rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:10px;display:block;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-text">
+      <div class="tag">Complete Exam Answer Guide</div>
+      <h1>Web Design, Hosting<br>&amp; <span>Cloud Technologies</span></h1>
+      <p>Sections A–E · MCQ · Short Answer · Structured · Practical · Cloud Hosting · 130 Questions Answered</p>
+    </div>
+    <svg class="header-svg" viewBox="0 0 200 200" width="160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="20" width="160" height="120" rx="8" fill="none" stroke="#fff" stroke-width="3"/>
+      <rect x="20" y="20" width="160" height="22" rx="8" fill="#fff" opacity=".3"/>
+      <circle cx="33" cy="31" r="5" fill="#fff" opacity=".6"/>
+      <circle cx="47" cy="31" r="5" fill="#fff" opacity=".6"/>
+      <circle cx="61" cy="31" r="5" fill="#fff" opacity=".6"/>
+      <rect x="32" y="56" width="90" height="8" rx="3" fill="#fff" opacity=".3"/>
+      <rect x="32" y="72" width="136" height="6" rx="3" fill="#fff" opacity=".2"/>
+      <rect x="32" y="84" width="120" height="6" rx="3" fill="#fff" opacity=".2"/>
+      <rect x="32" y="96" width="136" height="6" rx="3" fill="#fff" opacity=".2"/>
+      <rect x="32" y="108" width="80" height="6" rx="3" fill="#fff" opacity=".2"/>
+      <rect x="60" y="140" width="80" height="50" rx="4" fill="#fff" opacity=".2"/>
+      <rect x="80" y="155" width="40" height="20" rx="2" fill="#fff" opacity=".3"/>
+    </svg>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#secA" class="sec-a">A – MCQ (30)</a></li>
+    <li><a href="#secB" class="sec-b">B – Short Answer (25)</a></li>
+    <li><a href="#secC" class="sec-c">C – Structured (25)</a></li>
+    <li><a href="#secD" class="sec-d">D – Practical (20)</a></li>
+    <li><a href="#secE" class="sec-e">E – Cloud/Hosting (Bonus)</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════
+     SECTION A — MCQ (30 Questions)
+══════════════════════════════════════════════ -->
+<div class="section-header sh-a" id="secA">
+  <div class="sec-num">A</div>
+  <div class="sec-info">
+    <div class="sec-label">Section A</div>
+    <div class="sec-title">Multiple Choice Questions — 30 Questions</div>
+  </div>
+</div>
+
+<!-- A1 -->
+<div class="qcard qa-a" id="a1">
+  <div class="qcard-head"><div class="qn">1</div><div class="qtitle">What does HTML stand for?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>Hyper Text Markup Language</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div>HyperText Markup Language ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>High Text Modern Language</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Hyper Transfer Markup Language</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — HyperText Markup Language</div>
+    <p>HTML is the standard markup language used to create and structure web pages. It uses elements represented by tags like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code> etc. HTML5 is the current version, released in 2014.</p>
+  </div>
+</div>
+
+<!-- A2 -->
+<div class="qcard qa-a" id="a2">
+  <div class="qcard-head"><div class="qn">2</div><div class="qtitle">What does CSS stand for?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>Computer Style Sheets</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div>Cascading Style Sheets ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>Creative Style System</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Colorful Style Sheets</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — Cascading Style Sheets</div>
+    <p>CSS controls the visual presentation of HTML elements — colors, fonts, layouts, spacing, animations. The <em>cascading</em> refers to the priority rules for which styles apply when multiple rules match the same element.</p>
+  </div>
+</div>
+
+<!-- A3 -->
+<div class="qcard qa-a" id="a3">
+  <div class="qcard-head"><div class="qn">3</div><div class="qtitle">What is JavaScript mainly used for?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>Styling web pages</div>
+      <div class="mcq-opt"><div class="opt-letter">B</div>Structuring content</div>
+      <div class="mcq-opt correct"><div class="opt-letter">C</div>Adding interactivity to web pages ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Managing databases</div>
+    </div>
+    <div class="ans-badge">✓ Answer: C — Adding interactivity to web pages</div>
+    <p>JavaScript is a programming language that runs in the browser (client-side) and makes web pages interactive — responding to user clicks, validating forms, fetching data, animating elements, and building complex web applications.</p>
+  </div>
+</div>
+
+<!-- A4 -->
+<div class="qcard qa-a" id="a4">
+  <div class="qcard-head"><div class="qn">4</div><div class="qtitle">Which tag is used for hyperlinks?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt correct"><div class="opt-letter">A</div><code>&lt;a&gt;</code> ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">B</div><code>&lt;link&gt;</code></div>
+      <div class="mcq-opt"><div class="opt-letter">C</div><code>&lt;href&gt;</code></div>
+      <div class="mcq-opt"><div class="opt-letter">D</div><code>&lt;url&gt;</code></div>
+    </div>
+    <div class="ans-badge">✓ Answer: A — &lt;a&gt; (anchor tag)</div>
+    <div class="code-block"><span class="tag-c">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://www.example.com"</span> <span class="attr">target</span>=<span class="val">"_blank"</span><span class="tag-c">&gt;</span>Click Here<span class="tag-c">&lt;/a&gt;</span></div>
+  </div>
+</div>
+
+<!-- A5 -->
+<div class="qcard qa-a" id="a5">
+  <div class="qcard-head"><div class="qn">5</div><div class="qtitle">Which tag is used to display images?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div><code>&lt;picture&gt;</code></div>
+      <div class="mcq-opt"><div class="opt-letter">B</div><code>&lt;photo&gt;</code></div>
+      <div class="mcq-opt correct"><div class="opt-letter">C</div><code>&lt;img&gt;</code> ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div><code>&lt;src&gt;</code></div>
+    </div>
+    <div class="ans-badge">✓ Answer: C — &lt;img&gt; tag</div>
+    <div class="code-block"><span class="tag-c">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span> <span class="attr">alt</span>=<span class="val">"Description"</span> <span class="attr">width</span>=<span class="val">"300"</span><span class="tag-c">&gt;</span>
+<span class="com">&lt;!-- img is self-closing; no closing tag needed --&gt;</span></div>
+  </div>
+</div>
+
+<!-- A6 -->
+<div class="qcard qa-a" id="a6">
+  <div class="qcard-head"><div class="qn">6</div><div class="qtitle">What is the correct HTML structure?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: DOCTYPE → html → head → body</div>
+    <div class="code-block"><span class="tag-c">&lt;!DOCTYPE html&gt;</span>
+<span class="tag-c">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;head&gt;</span>
+    <span class="tag-c">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag-c">&gt;</span>
+    <span class="tag-c">&lt;title&gt;</span>Page Title<span class="tag-c">&lt;/title&gt;</span>
+  <span class="tag-c">&lt;/head&gt;</span>
+  <span class="tag-c">&lt;body&gt;</span>
+    <span class="tag-c">&lt;h1&gt;</span>Hello World<span class="tag-c">&lt;/h1&gt;</span>
+  <span class="tag-c">&lt;/body&gt;</span>
+<span class="tag-c">&lt;/html&gt;</span></div>
+  </div>
+</div>
+
+<!-- A7 -->
+<div class="qcard qa-a" id="a7">
+  <div class="qcard-head"><div class="qn">7</div><div class="qtitle">Which CSS property sets text color?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div><code>text-color</code></div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div><code>color</code> ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div><code>font-color</code></div>
+      <div class="mcq-opt"><div class="opt-letter">D</div><code>foreground-color</code></div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — color property</div>
+    <div class="code-block"><span class="attr">p</span> {
+  <span class="kw">color</span>: <span class="val">red</span>;           <span class="com">/* named color */</span>
+  <span class="kw">color</span>: <span class="val">#ff0000</span>;       <span class="com">/* hex */</span>
+  <span class="kw">color</span>: <span class="val">rgb(255,0,0)</span>;   <span class="com">/* rgb */</span>
+  <span class="kw">color</span>: <span class="val">rgba(255,0,0,.5)</span>;<span class="com">/* with opacity */</span>
+}</div>
+  </div>
+</div>
+
+<!-- A8 -->
+<div class="qcard qa-a" id="a8">
+  <div class="qcard-head"><div class="qn">8</div><div class="qtitle">What is the use of &lt;div&gt; tag?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>Insert a line break</div>
+      <div class="mcq-opt"><div class="opt-letter">B</div>Display an image</div>
+      <div class="mcq-opt correct"><div class="opt-letter">C</div>Group/section HTML elements (block-level container) ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Create a hyperlink</div>
+    </div>
+    <div class="ans-badge">✓ Answer: C — Block-level container/wrapper</div>
+    <p>The <code>&lt;div&gt;</code> tag is a generic block-level container used to group elements for styling or layout purposes. It has no visual style by default but is essential for CSS layouts (flexbox, grid).</p>
+  </div>
+</div>
+
+<!-- A9 -->
+<div class="qcard qa-a" id="a9">
+  <div class="qcard-head"><div class="qn">9</div><div class="qtitle">What is UX?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>User Exhibition</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div>User Experience ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>Universal Extension</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Unified Exchange</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — User Experience</div>
+    <p>UX (User Experience) refers to the overall experience a person has when interacting with a product or service — how easy and pleasant it is to use. It encompasses usability, accessibility, performance, and user satisfaction.</p>
+  </div>
+</div>
+
+<!-- A10 -->
+<div class="qcard qa-a" id="a10">
+  <div class="qcard-head"><div class="qn">10</div><div class="qtitle">What is UI?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>Unified Interface</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div>User Interface ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>Universal Interaction</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Updated Integration</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — User Interface</div>
+    <p>UI (User Interface) refers to the visual elements through which users interact with a digital product — buttons, menus, icons, colors, typography, layout. Good UI design makes the interface visually appealing and intuitive.</p>
+  </div>
+</div>
+
+<!-- A11 -->
+<div class="qcard qa-a" id="a11">
+  <div class="qcard-head"><div class="qn">11</div><div class="qtitle">Which is a CMS (Content Management System)?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>Figma</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div>WordPress ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>GitHub</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Photoshop</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — WordPress</div>
+    <p>A CMS allows users to create, manage, and publish digital content without coding knowledge. Popular CMS platforms: <strong>WordPress</strong> (43% of web), Joomla, Drupal, Wix, Shopify (eCommerce), Squarespace.</p>
+  </div>
+</div>
+
+<!-- A12 -->
+<div class="qcard qa-a" id="a12">
+  <div class="qcard-head"><div class="qn">12</div><div class="qtitle">What is DNS?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>Digital Network System</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div>Domain Name System ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>Data Naming Service</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>Dynamic Network Setup</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — Domain Name System</div>
+    <p>DNS translates human-readable domain names (e.g., <code>google.com</code>) into IP addresses (e.g., <code>142.250.80.46</code>) that computers use to communicate. It is often called the "phone book of the internet."</p>
+  </div>
+</div>
+
+<!-- A13 -->
+<div class="qcard qa-a" id="a13">
+  <div class="qcard-head"><div class="qn">13</div><div class="qtitle">What is a domain name?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: A human-readable address of a website</div>
+    <div class="img-block">
+      <svg viewBox="0 0 560 90" width="540" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="90" fill="#18120a" rx="8"/>
+        <text x="30" y="35" fill="rgba(255,255,255,.3)" font-family="Fira Code,monospace" font-size="13">https://</text>
+        <text x="110" y="35" fill="#a6e22e" font-family="Fira Code,monospace" font-size="13" font-weight="600">www</text>
+        <text x="148" y="35" fill="rgba(255,255,255,.3)" font-family="Fira Code,monospace" font-size="13">.</text>
+        <text x="160" y="35" fill="#f92672" font-family="Fira Code,monospace" font-size="13" font-weight="600">example</text>
+        <text x="248" y="35" fill="rgba(255,255,255,.3)" font-family="Fira Code,monospace" font-size="13">.</text>
+        <text x="260" y="35" fill="#66d9ef" font-family="Fira Code,monospace" font-size="13" font-weight="600">com</text>
+        <text x="308" y="35" fill="rgba(255,255,255,.3)" font-family="Fira Code,monospace" font-size="13">/page</text>
+        <!-- labels -->
+        <text x="110" y="60" fill="#a6e22e" font-family="Plus Jakarta Sans,sans-serif" font-size="10">Subdomain</text>
+        <text x="160" y="60" fill="#f92672" font-family="Plus Jakarta Sans,sans-serif" font-size="10">Second-Level Domain</text>
+        <text x="260" y="60" fill="#66d9ef" font-family="Plus Jakarta Sans,sans-serif" font-size="10">TLD</text>
+        <text x="308" y="60" fill="rgba(255,255,255,.4)" font-family="Plus Jakarta Sans,sans-serif" font-size="10">Path</text>
+        <!-- underlines -->
+        <line x1="110" y1="38" x2="148" y2="38" stroke="#a6e22e" stroke-width="1.5"/>
+        <line x1="160" y1="38" x2="248" y2="38" stroke="#f92672" stroke-width="1.5"/>
+        <line x1="260" y1="38" x2="308" y2="38" stroke="#66d9ef" stroke-width="1.5"/>
+      </svg>
+      <div class="img-cap">Figure — Anatomy of a domain name / URL</div>
+    </div>
+    <p>A domain name is the human-friendly address of a website (e.g., <code>google.com</code>). It has parts: <strong>subdomain</strong> (www), <strong>Second-Level Domain</strong> (google), and <strong>TLD</strong> — Top-Level Domain (.com, .org, .lk, .net).</p>
+  </div>
+</div>
+
+<!-- A14 -->
+<div class="qcard qa-a" id="a14">
+  <div class="qcard-head"><div class="qn">14</div><div class="qtitle">What is web hosting?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: A service that stores website files on a server connected to the internet</div>
+    <p>Web hosting is a service provided by companies (hosts) that allocates server space and resources to store website files (HTML, CSS, images, databases) so they are accessible via the internet 24/7.</p>
+  </div>
+</div>
+
+<!-- A15 -->
+<div class="qcard qa-a" id="a15">
+  <div class="qcard-head"><div class="qn">15</div><div class="qtitle">Which is a type of hosting?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div>FTP Hosting</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div>Shared Hosting ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>DNS Hosting</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>HTML Hosting</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — Shared Hosting</div>
+    <p>Types of web hosting: <span class="badge b-orange">Shared</span> <span class="badge b-blue">VPS</span> <span class="badge b-green">Dedicated</span> <span class="badge b-purple">Cloud</span> <span class="badge b-teal">Managed WordPress</span></p>
+  </div>
+</div>
+
+<!-- A16 -->
+<div class="qcard qa-a" id="a16">
+  <div class="qcard-head"><div class="qn">16</div><div class="qtitle">What is shared hosting?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: Multiple websites sharing the same server resources</div>
+    <p>In shared hosting, many websites are hosted on the same physical server, sharing CPU, RAM, and disk space. It is the most affordable option, ideal for small websites and beginners. Drawback: one site using excessive resources can affect others (the "noisy neighbor" effect).</p>
+  </div>
+</div>
+
+<!-- A17 -->
+<div class="qcard qa-a" id="a17">
+  <div class="qcard-head"><div class="qn">17</div><div class="qtitle">What is VPS hosting?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: Virtual Private Server — dedicated virtual resources on a shared physical server</div>
+    <p>VPS uses <strong>virtualization</strong> to divide a physical server into multiple virtual servers, each with its own dedicated CPU, RAM, and storage. More powerful and isolated than shared hosting, but less expensive than a dedicated server.</p>
+  </div>
+</div>
+
+<!-- A18 -->
+<div class="qcard qa-a" id="a18">
+  <div class="qcard-head"><div class="qn">18</div><div class="qtitle">What is cloud hosting?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: Hosting that uses a network of virtual servers across multiple data centers</div>
+    <p>Cloud hosting distributes website resources across many servers. If one server fails, another takes over instantly. It offers on-demand scalability — resources can be increased or decreased instantly. Examples: AWS, Google Cloud, Microsoft Azure, DigitalOcean.</p>
+  </div>
+</div>
+
+<!-- A19 -->
+<div class="qcard qa-a" id="a19">
+  <div class="qcard-head"><div class="qn">19</div><div class="qtitle">Which tool is used for wireframing?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt correct"><div class="opt-letter">A</div>Figma ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">B</div>Notepad</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div>MySQL</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div>GitHub</div>
+    </div>
+    <div class="ans-badge">✓ Answer: A — Figma (also Adobe XD, Balsamiq, Sketch, InVision)</div>
+    <p>Wireframing tools for web/app design: <strong>Figma</strong> (most popular, browser-based, free tier), Adobe XD, Sketch (macOS), Balsamiq (low-fidelity), InVision, Axure RP (for complex prototypes).</p>
+  </div>
+</div>
+
+<!-- A20 -->
+<div class="qcard qa-a" id="a20">
+  <div class="qcard-head"><div class="qn">20</div><div class="qtitle">What is semantic HTML?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: HTML tags that clearly describe their meaning and content</div>
+    <div class="two-col">
+      <div>
+        <p><strong>Non-Semantic (avoid):</strong></p>
+        <div class="code-block" style="font-size:.76rem;"><span class="tag-c">&lt;div</span> <span class="attr">id</span>=<span class="val">"nav"</span><span class="tag-c">&gt;</span>...<span class="tag-c">&lt;/div&gt;</span>
+<span class="tag-c">&lt;div</span> <span class="attr">id</span>=<span class="val">"footer"</span><span class="tag-c">&gt;</span>...<span class="tag-c">&lt;/div&gt;</span>
+<span class="tag-c">&lt;div</span> <span class="attr">class</span>=<span class="val">"article"</span><span class="tag-c">&gt;</span>...<span class="tag-c">&lt;/div&gt;</span></div>
+      </div>
+      <div>
+        <p><strong>Semantic (use):</strong></p>
+        <div class="code-block" style="font-size:.76rem;"><span class="tag-c">&lt;nav&gt;</span>...<span class="tag-c">&lt;/nav&gt;</span>
+<span class="tag-c">&lt;footer&gt;</span>...<span class="tag-c">&lt;/footer&gt;</span>
+<span class="tag-c">&lt;article&gt;</span>...<span class="tag-c">&lt;/article&gt;</span></div>
+      </div>
+    </div>
+    <p>Semantic HTML5 tags: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>. They improve SEO and accessibility.</p>
+  </div>
+</div>
+
+<!-- A21 -->
+<div class="qcard qa-a" id="a21">
+  <div class="qcard-head"><div class="qn">21</div><div class="qtitle">What is a JavaScript variable?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: A named container that stores a value</div>
+    <div class="code-block"><span class="kw">var</span> name = <span class="str">"Alice"</span>;      <span class="com">// old way (function-scoped)</span>
+<span class="kw">let</span> age = <span class="num">25</span>;         <span class="com">// modern (block-scoped, reassignable)</span>
+<span class="kw">const</span> PI = <span class="num">3.14159</span>;   <span class="com">// constant (cannot be reassigned)</span></div>
+    <p>Use <code>let</code> for variables that may change, <code>const</code> for values that never change. Avoid <code>var</code> in modern JavaScript.</p>
+  </div>
+</div>
+
+<!-- A22 -->
+<div class="qcard qa-a" id="a22">
+  <div class="qcard-head"><div class="qn">22</div><div class="qtitle">Which symbol is used for class selector in CSS?</div></div>
+  <div class="qbody">
+    <div class="mcq-options">
+      <div class="mcq-opt"><div class="opt-letter">A</div><code>#</code> (hash)</div>
+      <div class="mcq-opt correct"><div class="opt-letter">B</div><code>.</code> (dot) ✓</div>
+      <div class="mcq-opt"><div class="opt-letter">C</div><code>*</code> (asterisk)</div>
+      <div class="mcq-opt"><div class="opt-letter">D</div><code>@</code> (at)</div>
+    </div>
+    <div class="ans-badge">✓ Answer: B — Dot ( . ) for class, # for ID</div>
+    <div class="code-block"><span class="com">/* Class selector - applies to multiple elements */</span>
+<span class="attr">.highlight</span> { <span class="kw">color</span>: <span class="val">yellow</span>; }
+
+<span class="com">/* ID selector - applies to ONE element */</span>
+<span class="attr">#header</span> { <span class="kw">background</span>: <span class="val">blue</span>; }
+
+<span class="com">/* Element selector */</span>
+<span class="attr">p</span> { <span class="kw">font-size</span>: <span class="val">16px</span>; }</div>
+  </div>
+</div>
+
+<!-- A23 -->
+<div class="qcard qa-a" id="a23">
+  <div class="qcard-head"><div class="qn">23</div><div class="qtitle">What is a function in JavaScript?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: A reusable block of code that performs a specific task</div>
+    <div class="code-block"><span class="com">// Function declaration</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="str">"Hello, "</span> + name + <span class="str">"!"</span>;
+}
+
+<span class="com">// Arrow function (modern)</span>
+<span class="kw">const</span> add = (a, b) => a + b;
+
+<span class="fn">console.log</span>(<span class="fn">greet</span>(<span class="str">"Alice"</span>));  <span class="com">// Hello, Alice!</span>
+<span class="fn">console.log</span>(<span class="fn">add</span>(<span class="num">3</span>, <span class="num">4</span>));       <span class="com">// 7</span></div>
+  </div>
+</div>
+
+<!-- A24 -->
+<div class="qcard qa-a" id="a24">
+  <div class="qcard-head"><div class="qn">24</div><div class="qtitle">What is cPanel used for?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: Web-based control panel for managing web hosting accounts</div>
+    <p>cPanel is a graphical hosting management interface that allows users to manage website files, databases, emails, domains, SSL certificates, DNS records, and more — without using command-line tools. It runs on Linux servers and is provided by most shared/VPS hosting providers.</p>
+  </div>
+</div>
+
+<!-- A25 -->
+<div class="qcard qa-a" id="a25">
+  <div class="qcard-head"><div class="qn">25</div><div class="qtitle">What is FTP?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: File Transfer Protocol — transfers files between computer and web server</div>
+    <div class="img-block">
+      <svg viewBox="0 0 500 100" width="480" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="100" fill="#18120a" rx="8"/>
+        <rect x="30" y="25" width="100" height="50" rx="6" fill="#0d1f3c" stroke="#1565c0" stroke-width="2"/>
+        <text x="80" y="48" text-anchor="middle" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700">Your Computer</text>
+        <text x="80" y="66" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Fira Code,monospace" font-size="9">FTP Client</text>
+        <line x1="130" y1="50" x2="200" y2="50" stroke="#e85d04" stroke-width="2" stroke-dasharray="5,3"/>
+        <text x="210" y="45" fill="#e85d04" font-family="Plus Jakarta Sans,sans-serif" font-size="10">FTP/SFTP</text>
+        <text x="210" y="60" fill="rgba(255,255,255,.4)" font-family="Fira Code,monospace" font-size="8">Port 21/22</text>
+        <line x1="280" y1="50" x2="350" y2="50" stroke="#e85d04" stroke-width="2" stroke-dasharray="5,3"/>
+        <rect x="350" y="25" width="120" height="50" rx="6" fill="#0d2010" stroke="#1b5e20" stroke-width="2"/>
+        <text x="410" y="48" text-anchor="middle" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700">Web Server</text>
+        <text x="410" y="66" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Fira Code,monospace" font-size="9">public_html/</text>
+      </svg>
+      <div class="img-cap">Figure — FTP file transfer between client and server</div>
+    </div>
+    <p>FTP clients: FileZilla (free), WinSCP, Cyberduck. Use <strong>SFTP</strong> (Secure FTP) instead of plain FTP for encrypted file transfers.</p>
+  </div>
+</div>
+
+<!-- A26 -->
+<div class="qcard qa-a" id="a26">
+  <div class="qcard-head"><div class="qn">26</div><div class="qtitle">What is HTTP?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: HyperText Transfer Protocol — the foundation of data exchange on the web</div>
+    <p>HTTP is the protocol used to transfer web content (HTML, images, data) between a browser (client) and a web server. It is stateless — each request is independent. HTTP uses <strong>port 80</strong>. Methods: GET, POST, PUT, DELETE, PATCH.</p>
+  </div>
+</div>
+
+<!-- A27 -->
+<div class="qcard qa-a" id="a27">
+  <div class="qcard-head"><div class="qn">27</div><div class="qtitle">What is HTTPS?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: HTTP Secure — HTTP encrypted with TLS/SSL on port 443</div>
+    <div class="two-col">
+      <div class="callout callout-warn"><strong>HTTP:</strong> Data sent in plaintext — can be intercepted. Uses Port 80. No padlock in browser.</div>
+      <div class="callout callout-tip"><strong>HTTPS:</strong> Data encrypted with TLS. Uses Port 443. Shows padlock 🔒 in browser. Required for e-commerce, logins.</div>
+    </div>
+    <p>All modern websites should use HTTPS. Free SSL certificates are available via <strong>Let's Encrypt</strong>. Most hosting providers include free SSL in their plans.</p>
+  </div>
+</div>
+
+<!-- A28 -->
+<div class="qcard qa-a" id="a28">
+  <div class="qcard-head"><div class="qn">28</div><div class="qtitle">What is a web server?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: Software/hardware that stores and serves web pages to browsers via HTTP</div>
+    <p>A web server receives HTTP requests from browsers and responds with the requested files. Popular web server software: <strong>Apache</strong> (most common), <strong>Nginx</strong> (high performance), <strong>IIS</strong> (Microsoft), <strong>LiteSpeed</strong>.</p>
+  </div>
+</div>
+
+<!-- A29 -->
+<div class="qcard qa-a" id="a29">
+  <div class="qcard-head"><div class="qn">29</div><div class="qtitle">What is responsive design?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: Design approach that makes websites adapt to different screen sizes</div>
+    <div class="img-block">
+      <svg viewBox="0 0 500 120" width="480" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="120" fill="#18120a" rx="8"/>
+        <!-- Desktop -->
+        <rect x="20" y="20" width="160" height="90" rx="4" fill="none" stroke="#e85d04" stroke-width="2"/>
+        <rect x="20" y="20" width="160" height="18" rx="4" fill="#e85d04" opacity=".4"/>
+        <text x="100" y="75" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Plus Jakarta Sans,sans-serif" font-size="9">Desktop</text>
+        <rect x="30" y="46" width="140" height="8" rx="2" fill="rgba(255,255,255,.2)"/>
+        <rect x="30" y="60" width="140" height="8" rx="2" fill="rgba(255,255,255,.1)"/>
+        <text x="100" y="100" text-anchor="middle" fill="#e85d04" font-family="Fira Code,monospace" font-size="8">1280px+</text>
+        <!-- Tablet -->
+        <rect x="200" y="25" width="110" height="82" rx="4" fill="none" stroke="#f9a825" stroke-width="2"/>
+        <rect x="200" y="25" width="110" height="16" rx="4" fill="#f9a825" opacity=".4"/>
+        <text x="255" y="72" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Plus Jakarta Sans,sans-serif" font-size="9">Tablet</text>
+        <rect x="208" y="48" width="94" height="7" rx="2" fill="rgba(255,255,255,.2)"/>
+        <rect x="208" y="60" width="94" height="7" rx="2" fill="rgba(255,255,255,.1)"/>
+        <text x="255" y="100" text-anchor="middle" fill="#f9a825" font-family="Fira Code,monospace" font-size="8">768px</text>
+        <!-- Mobile -->
+        <rect x="330" y="30" width="60" height="75" rx="4" fill="none" stroke="#1b5e20" stroke-width="2"/>
+        <rect x="330" y="30" width="60" height="14" rx="4" fill="#1b5e20" opacity=".4"/>
+        <text x="360" y="72" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Plus Jakarta Sans,sans-serif" font-size="8">Mobile</text>
+        <rect x="336" y="50" width="48" height="6" rx="2" fill="rgba(255,255,255,.2)"/>
+        <rect x="336" y="60" width="48" height="6" rx="2" fill="rgba(255,255,255,.1)"/>
+        <text x="360" y="100" text-anchor="middle" fill="#1b5e20" font-family="Fira Code,monospace" font-size="8">375px</text>
+        <!-- Arrow -->
+        <text x="430" y="65" fill="rgba(255,255,255,.5)" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700">Same site!</text>
+        <text x="430" y="82" fill="rgba(255,255,255,.3)" font-family="Plus Jakarta Sans,sans-serif" font-size="9">Adapts layout</text>
+      </svg>
+      <div class="img-cap">Figure — Responsive design across different screen sizes</div>
+    </div>
+    <p>Responsive web design uses CSS <strong>media queries</strong>, <strong>flexible grids</strong>, and <strong>fluid images</strong> to make websites look good on desktops, tablets, and mobile phones.</p>
+  </div>
+</div>
+
+<!-- A30 -->
+<div class="qcard qa-a" id="a30">
+  <div class="qcard-head"><div class="qn">30</div><div class="qtitle">What is Bootstrap?</div></div>
+  <div class="qbody">
+    <div class="ans-badge">✓ Answer: A free, open-source CSS/JS framework for building responsive web pages</div>
+    <p>Bootstrap (by Twitter) provides a grid system, pre-built components (buttons, cards, navbars, modals), and responsive utilities that speed up front-end development. Current version: Bootstrap 5 (dropped jQuery dependency).</p>
+    <div class="code-block"><span class="com">&lt;!-- Bootstrap 5 CDN --&gt;</span>
+<span class="tag-c">&lt;link</span> <span class="attr">href</span>=<span class="val">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"</span>
+      <span class="attr">rel</span>=<span class="val">"stylesheet"</span><span class="tag-c">&gt;</span>
+
+<span class="com">&lt;!-- Usage example --&gt;</span>
+<span class="tag-c">&lt;button</span> <span class="attr">class</span>=<span class="val">"btn btn-primary"</span><span class="tag-c">&gt;</span>Click Me<span class="tag-c">&lt;/button&gt;</span>
+<span class="tag-c">&lt;div</span> <span class="attr">class</span>=<span class="val">"container"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;div</span> <span class="attr">class</span>=<span class="val">"row"</span><span class="tag-c">&gt;</span>
+    <span class="tag-c">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-6"</span><span class="tag-c">&gt;</span>Left<span class="tag-c">&lt;/div&gt;</span>
+    <span class="tag-c">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-6"</span><span class="tag-c">&gt;</span>Right<span class="tag-c">&lt;/div&gt;</span>
+  <span class="tag-c">&lt;/div&gt;</span>
+<span class="tag-c">&lt;/div&gt;</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION B — SHORT ANSWER (25 Questions)
+══════════════════════════════════════════════ -->
+<div class="section-header sh-b" id="secB">
+  <div class="sec-num">B</div>
+  <div class="sec-info">
+    <div class="sec-label">Section B</div>
+    <div class="sec-title">Short Answer Questions — 25 Questions</div>
+  </div>
+</div>
+
+<!-- B1 -->
+<div class="qcard qa-b" id="b1">
+  <div class="qcard-head"><div class="qn">1</div><div class="qtitle">Define web design</div></div>
+  <div class="qbody">
+    <p><strong>Web design</strong> is the process of planning, creating, and maintaining websites, encompassing everything related to a website's visual appearance, layout, and usability. It covers graphic design, UI/UX design, information architecture, and front-end development using HTML, CSS, and JavaScript.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Aspect</th><th>Description</th></tr>
+      <tr><td>Visual Design</td><td>Colors, typography, imagery, icons, branding</td></tr>
+      <tr><td>Layout</td><td>Grid systems, spacing, content hierarchy</td></tr>
+      <tr><td>Interaction Design</td><td>Buttons, forms, animations, hover states</td></tr>
+      <tr><td>Information Architecture</td><td>Site structure, navigation, content organization</td></tr>
+      <tr><td>Responsive Design</td><td>Adapting to all screen sizes</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- B2 -->
+<div class="qcard qa-b" id="b2">
+  <div class="qcard-head"><div class="qn">2</div><div class="qtitle">List web technologies</div></div>
+  <div class="qbody">
+    <div class="tbl-wrap"><table>
+      <tr><th>Layer</th><th>Technologies</th><th>Purpose</th></tr>
+      <tr><td>Front-End</td><td>HTML5, CSS3, JavaScript, TypeScript</td><td>What the user sees and interacts with</td></tr>
+      <tr><td>Frameworks/Libraries</td><td>React, Vue, Angular, Next.js, Bootstrap, Tailwind CSS</td><td>Speed up UI development</td></tr>
+      <tr><td>Back-End</td><td>Node.js, PHP, Python (Django/Flask), Ruby on Rails, Java</td><td>Server-side logic and APIs</td></tr>
+      <tr><td>Databases</td><td>MySQL, PostgreSQL, MongoDB, Firebase</td><td>Store and retrieve data</td></tr>
+      <tr><td>CMS</td><td>WordPress, Drupal, Joomla, Contentful</td><td>Manage website content</td></tr>
+      <tr><td>DevOps/Hosting</td><td>AWS, Netlify, Vercel, Docker, GitHub Actions</td><td>Deploy and maintain sites</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- B3 -->
+<div class="qcard qa-b" id="b3">
+  <div class="qcard-head"><div class="qn">3</div><div class="qtitle">Explain UX vs UI</div></div>
+  <div class="qbody">
+    <div class="img-block">
+      <svg viewBox="0 0 540 140" width="520" xmlns="http://www.w3.org/2000/svg">
+        <rect width="540" height="140" fill="#18120a" rx="8"/>
+        <!-- UX Circle -->
+        <circle cx="180" cy="70" r="55" fill="rgba(21,101,192,.2)" stroke="#1565c0" stroke-width="2"/>
+        <text x="180" y="55" text-anchor="middle" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif" font-size="15" font-weight="800">UX</text>
+        <text x="180" y="72" text-anchor="middle" fill="rgba(255,255,255,.5)" font-family="Plus Jakarta Sans,sans-serif" font-size="9">User Experience</text>
+        <text x="180" y="85" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Plus Jakarta Sans,sans-serif" font-size="8">Research · Flow</text>
+        <text x="180" y="97" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Plus Jakarta Sans,sans-serif" font-size="8">Usability · Testing</text>
+        <!-- UI Circle -->
+        <circle cx="340" cy="70" r="55" fill="rgba(232,93,4,.15)" stroke="#e85d04" stroke-width="2"/>
+        <text x="340" y="55" text-anchor="middle" fill="#e85d04" font-family="Plus Jakarta Sans,sans-serif" font-size="15" font-weight="800">UI</text>
+        <text x="340" y="72" text-anchor="middle" fill="rgba(255,255,255,.5)" font-family="Plus Jakarta Sans,sans-serif" font-size="9">User Interface</text>
+        <text x="340" y="85" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Plus Jakarta Sans,sans-serif" font-size="8">Colors · Icons</text>
+        <text x="340" y="97" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Plus Jakarta Sans,sans-serif" font-size="8">Typography · Layout</text>
+        <!-- Overlap label -->
+        <text x="260" y="68" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Plus Jakarta Sans,sans-serif" font-size="8">Overlap:</text>
+        <text x="260" y="80" text-anchor="middle" fill="rgba(255,255,255,.5)" font-family="Plus Jakarta Sans,sans-serif" font-size="7">Wireframes</text>
+      </svg>
+      <div class="img-cap">Figure — UX vs UI relationship (overlapping but distinct)</div>
+    </div>
+    <div class="diff-table">
+      <div class="diff-col">
+        <h4 style="color:var(--blue);border-color:var(--blue);">UX — User Experience</h4>
+        <ul>
+          <li>Focuses on the <em>feeling</em> of using the product</li>
+          <li>Research: user interviews, surveys, usability testing</li>
+          <li>Creates: personas, user journeys, wireframes, information architecture</li>
+          <li>Goal: Make product <strong>useful and easy to use</strong></li>
+        </ul>
+      </div>
+      <div class="diff-col">
+        <h4 style="color:var(--orange);border-color:var(--orange);">UI — User Interface</h4>
+        <ul>
+          <li>Focuses on the <em>look</em> of the product</li>
+          <li>Designs: colors, typography, icons, buttons, layouts</li>
+          <li>Creates: mockups, style guides, design systems</li>
+          <li>Goal: Make product <strong>visually appealing and consistent</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B4 -->
+<div class="qcard qa-b" id="b4">
+  <div class="qcard-head"><div class="qn">4</div><div class="qtitle">What are browsers?</div></div>
+  <div class="qbody">
+    <p>A <strong>web browser</strong> is a software application that retrieves, renders, and displays web content (HTML, CSS, JavaScript) from the internet. It sends HTTP requests to servers and displays the returned content to users.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Browser</th><th>Developer</th><th>Engine</th><th>Market Share</th></tr>
+      <tr><td>Chrome</td><td>Google</td><td>Blink + V8</td><td>~65%</td></tr>
+      <tr><td>Safari</td><td>Apple</td><td>WebKit</td><td>~19%</td></tr>
+      <tr><td>Firefox</td><td>Mozilla</td><td>Gecko + SpiderMonkey</td><td>~4%</td></tr>
+      <tr><td>Edge</td><td>Microsoft</td><td>Blink + V8</td><td>~4%</td></tr>
+      <tr><td>Opera</td><td>Opera Software</td><td>Blink</td><td>~2%</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- B5 -->
+<div class="qcard qa-b" id="b5">
+  <div class="qcard-head"><div class="qn">5</div><div class="qtitle">What is WWW?</div></div>
+  <div class="qbody">
+    <p><strong>WWW (World Wide Web)</strong> is an information system of interlinked hypertext documents and resources accessed via the internet using browsers. Invented by <strong>Tim Berners-Lee</strong> at CERN in 1989, it uses HTTP/HTTPS protocols and URL addressing.</p>
+    <div class="callout callout-info"><strong>WWW ≠ Internet:</strong> The Internet is the global network infrastructure (hardware). The WWW is one of the services that runs on top of the internet (along with email, FTP, etc.).</div>
+    <p>Key components of WWW: <strong>URLs</strong> (addresses), <strong>HTTP/HTTPS</strong> (transfer protocol), <strong>HTML</strong> (content format), <strong>Browsers</strong> (clients), <strong>Web Servers</strong> (hosts content).</p>
+  </div>
+</div>
+
+<!-- B6 -->
+<div class="qcard qa-b" id="b6">
+  <div class="qcard-head"><div class="qn">6</div><div class="qtitle">Explain client-side scripting</div></div>
+  <div class="qbody">
+    <p><strong>Client-side scripting</strong> refers to code that is executed by the <strong>user's web browser</strong>, not on the server. The code is downloaded to the client machine and runs locally.</p>
+    <ul>
+      <li><strong>Language:</strong> JavaScript (only native client-side scripting language)</li>
+      <li><strong>What it does:</strong> DOM manipulation, form validation, animations, AJAX requests, local storage</li>
+      <li><strong>Advantages:</strong> Fast (no server round-trip), interactive, reduces server load</li>
+      <li><strong>Disadvantages:</strong> Visible source code, browser-dependent, security limitations</li>
+    </ul>
+    <div class="code-block"><span class="com">// Client-side JavaScript example</span>
+document.<span class="fn">getElementById</span>(<span class="str">"btn"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () =&gt; {
+  <span class="fn">alert</span>(<span class="str">"Button clicked!"</span>);  <span class="com">// Runs in browser</span>
+});</div>
+  </div>
+</div>
+
+<!-- B7 -->
+<div class="qcard qa-b" id="b7">
+  <div class="qcard-head"><div class="qn">7</div><div class="qtitle">Explain server-side scripting</div></div>
+  <div class="qbody">
+    <p><strong>Server-side scripting</strong> refers to code that executes on the <strong>web server</strong> before the response is sent to the browser. The browser only receives the resulting HTML.</p>
+    <div class="diff-table">
+      <div class="diff-col">
+        <h4 style="color:var(--blue);border-color:var(--blue);">Client-Side</h4>
+        <ul>
+          <li>Runs in browser</li>
+          <li>JavaScript only</li>
+          <li>User can see code</li>
+          <li>Fast UI interactions</li>
+        </ul>
+      </div>
+      <div class="diff-col">
+        <h4 style="color:var(--green);border-color:var(--green);">Server-Side</h4>
+        <ul>
+          <li>Runs on web server</li>
+          <li>PHP, Python, Node.js, Ruby</li>
+          <li>Code hidden from user</li>
+          <li>Database access, auth, APIs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="code-block"><span class="com">&lt;?php  // PHP server-side example</span>
+  <span class="kw">$name</span> = <span class="str">"Alice"</span>;
+  <span class="fn">echo</span> <span class="str">"&lt;h1&gt;Welcome, $name&lt;/h1&gt;"</span>;
+<span class="com">?&gt;</span>
+<span class="com">// Server processes this → browser receives: &lt;h1&gt;Welcome, Alice&lt;/h1&gt;</span></div>
+  </div>
+</div>
+
+<!-- B8 -->
+<div class="qcard qa-b" id="b8">
+  <div class="qcard-head"><div class="qn">8</div><div class="qtitle">What is wireframing?</div></div>
+  <div class="qbody">
+    <p>A <strong>wireframe</strong> is a low-fidelity visual blueprint of a web page or app screen that outlines the layout, structure, and placement of elements — without colors, images, or final design details. It focuses on <em>layout</em> and <em>functionality</em>, not appearance.</p>
+    <div class="img-block">
+      <svg viewBox="0 0 520 200" width="500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="200" fill="#18120a" rx="8"/>
+        <!-- Browser chrome -->
+        <rect x="20" y="15" width="480" height="170" rx="6" fill="none" stroke="#3d3020" stroke-width="2"/>
+        <!-- Nav bar -->
+        <rect x="20" y="15" width="480" height="28" rx="6" fill="#3d3020"/>
+        <rect x="30" y="22" width="60" height="14" rx="2" fill="#8a7a68"/>
+        <rect x="200" y="22" width="40" height="14" rx="2" fill="#8a7a68" opacity=".5"/>
+        <rect x="250" y="22" width="40" height="14" rx="2" fill="#8a7a68" opacity=".5"/>
+        <rect x="300" y="22" width="40" height="14" rx="2" fill="#8a7a68" opacity=".5"/>
+        <rect x="430" y="22" width="60" height="14" rx="2" fill="#e85d04" opacity=".7"/>
+        <!-- Hero -->
+        <rect x="30" y="53" width="460" height="60" rx="3" fill="rgba(255,255,255,.05)" stroke="#3d3020" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="30" y1="53" x2="490" y2="113" stroke="#3d3020" stroke-width="1"/>
+        <line x1="490" y1="53" x2="30" y2="113" stroke="#3d3020" stroke-width="1"/>
+        <text x="260" y="88" text-anchor="middle" fill="#8a7a68" font-family="Fira Code,monospace" font-size="9">HERO IMAGE</text>
+        <!-- Content blocks -->
+        <rect x="30" y="122" width="140" height="50" rx="3" fill="rgba(255,255,255,.05)" stroke="#3d3020" stroke-width="1.5"/>
+        <rect x="38" y="130" width="80" height="8" rx="2" fill="#8a7a68" opacity=".4"/>
+        <rect x="38" y="144" width="124" height="5" rx="2" fill="#3d3020"/>
+        <rect x="38" y="153" width="110" height="5" rx="2" fill="#3d3020"/>
+        <rect x="190" y="122" width="140" height="50" rx="3" fill="rgba(255,255,255,.05)" stroke="#3d3020" stroke-width="1.5"/>
+        <rect x="198" y="130" width="80" height="8" rx="2" fill="#8a7a68" opacity=".4"/>
+        <rect x="198" y="144" width="124" height="5" rx="2" fill="#3d3020"/>
+        <rect x="198" y="153" width="110" height="5" rx="2" fill="#3d3020"/>
+        <rect x="350" y="122" width="140" height="50" rx="3" fill="rgba(255,255,255,.05)" stroke="#3d3020" stroke-width="1.5"/>
+        <rect x="358" y="130" width="80" height="8" rx="2" fill="#8a7a68" opacity=".4"/>
+        <rect x="358" y="144" width="124" height="5" rx="2" fill="#3d3020"/>
+        <rect x="358" y="153" width="110" height="5" rx="2" fill="#3d3020"/>
+        <!-- Label -->
+        <text x="260" y="193" text-anchor="middle" fill="#8a7a68" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-style="italic">Homepage Wireframe — grayscale, no final styling</text>
+      </svg>
+      <div class="img-cap">Figure — Example wireframe layout for a homepage</div>
+    </div>
+  </div>
+</div>
+
+<!-- B9 -->
+<div class="qcard qa-b" id="b9">
+  <div class="qcard-head"><div class="qn">9</div><div class="qtitle">What is prototyping?</div></div>
+  <div class="qbody">
+    <p>A <strong>prototype</strong> is a high-fidelity, interactive simulation of a website/app that demonstrates how the final product will look and function — before actual development begins. Prototypes are clickable and show real design details including colors, fonts, and animations.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Fidelity</th><th>Type</th><th>Purpose</th><th>Tool</th></tr>
+      <tr><td>Low-fidelity</td><td>Wireframe (sketches)</td><td>Layout structure only</td><td>Balsamiq, paper sketches</td></tr>
+      <tr><td>Medium-fidelity</td><td>Digital wireframe</td><td>Layout + basic interactions</td><td>Figma, Adobe XD</td></tr>
+      <tr><td>High-fidelity</td><td>Interactive prototype</td><td>Full design + interactions</td><td>Figma, InVision, Axure</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- B10 -->
+<div class="qcard qa-b" id="b10">
+  <div class="qcard-head"><div class="qn">10</div><div class="qtitle">What is an HTML element?</div></div>
+  <div class="qbody">
+    <p>An <strong>HTML element</strong> is a complete unit consisting of an opening tag, content, and a closing tag that defines a piece of web page content.</p>
+    <div class="code-block"><span class="com"><!-- Element anatomy --></span>
+<span class="tag-c">&lt;p</span> <span class="attr">class</span>=<span class="val">"intro"</span><span class="tag-c">&gt;</span>Hello World<span class="tag-c">&lt;/p&gt;</span>
+ ↑                              ↑           ↑
+Opening tag               Content     Closing tag
+(with attribute)
+
+<span class="com"><!-- Self-closing elements (void elements) --></span>
+<span class="tag-c">&lt;img</span> <span class="attr">src</span>=<span class="val">"img.jpg"</span><span class="tag-c">&gt;</span>   <span class="com">← No closing tag</span>
+<span class="tag-c">&lt;br&gt;</span>  <span class="tag-c">&lt;hr&gt;</span>  <span class="tag-c">&lt;input&gt;</span>  <span class="tag-c">&lt;meta&gt;</span></div>
+  </div>
+</div>
+
+<!-- B11 -->
+<div class="qcard qa-b" id="b11">
+  <div class="qcard-head"><div class="qn">11</div><div class="qtitle">What is an HTML attribute?</div></div>
+  <div class="qbody">
+    <p>HTML <strong>attributes</strong> provide additional information about elements. They appear inside the opening tag as name-value pairs.</p>
+    <div class="code-block"><span class="tag-c">&lt;a</span> <span class="attr">href</span>=<span class="val">"url"</span> <span class="attr">target</span>=<span class="val">"_blank"</span> <span class="attr">title</span>=<span class="val">"Link tip"</span><span class="tag-c">&gt;</span>Text<span class="tag-c">&lt;/a&gt;</span>
+<span class="tag-c">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span> <span class="attr">alt</span>=<span class="val">"Photo"</span> <span class="attr">width</span>=<span class="val">"400"</span><span class="tag-c">&gt;</span>
+<span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">placeholder</span>=<span class="val">"Enter name"</span> <span class="attr">required</span><span class="tag-c">&gt;</span>
+<span class="com">     ↑name      ↑value</span></div>
+  </div>
+</div>
+
+<!-- B12 -->
+<div class="qcard qa-b" id="b12">
+  <div class="qcard-head"><div class="qn">12</div><div class="qtitle">Explain CSS selectors</div></div>
+  <div class="qbody">
+    <div class="tbl-wrap"><table>
+      <tr><th>Selector Type</th><th>Syntax</th><th>Example</th><th>What it selects</th></tr>
+      <tr><td>Element</td><td><code>tag</code></td><td><code>p { }</code></td><td>All &lt;p&gt; elements</td></tr>
+      <tr><td>Class</td><td><code>.classname</code></td><td><code>.card { }</code></td><td>All elements with class="card"</td></tr>
+      <tr><td>ID</td><td><code>#id</code></td><td><code>#header { }</code></td><td>One element with id="header"</td></tr>
+      <tr><td>Universal</td><td><code>*</code></td><td><code>* { margin:0; }</code></td><td>All elements</td></tr>
+      <tr><td>Descendant</td><td><code>A B</code></td><td><code>div p { }</code></td><td>&lt;p&gt; inside &lt;div&gt;</td></tr>
+      <tr><td>Child</td><td><code>A > B</code></td><td><code>ul > li { }</code></td><td>Direct children only</td></tr>
+      <tr><td>Pseudo-class</td><td><code>:state</code></td><td><code>a:hover { }</code></td><td>Element in specific state</td></tr>
+      <tr><td>Attribute</td><td><code>[attr]</code></td><td><code>[type="email"] { }</code></td><td>Element with attribute</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- B13 -->
+<div class="qcard qa-b" id="b13">
+  <div class="qcard-head"><div class="qn">13</div><div class="qtitle">What is JavaScript?</div></div>
+  <div class="qbody">
+    <p><strong>JavaScript (JS)</strong> is a high-level, interpreted, dynamic programming language that is the primary scripting language of the web. It runs in every modern browser (client-side) and on servers via Node.js (server-side). Created by Brendan Eich at Netscape in 1995.</p>
+    <ul>
+      <li><strong>Dynamically typed:</strong> No need to declare variable types</li>
+      <li><strong>Event-driven:</strong> Responds to user actions (clicks, typing, scrolling)</li>
+      <li><strong>Object-oriented + functional:</strong> Supports multiple programming paradigms</li>
+      <li><strong>Asynchronous:</strong> Fetches data without blocking the page (AJAX, Promises, async/await)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- B14 -->
+<div class="qcard qa-b" id="b14">
+  <div class="qcard-head"><div class="qn">14</div><div class="qtitle">What are variables?</div></div>
+  <div class="qbody">
+    <p>Variables are named storage locations that hold data values which can be referenced and changed throughout a program.</p>
+    <div class="code-block"><span class="kw">let</span> studentName = <span class="str">"Alice"</span>;    <span class="com">// string</span>
+<span class="kw">let</span> age = <span class="num">20</span>;                 <span class="com">// number</span>
+<span class="kw">const</span> PI = <span class="num">3.14159</span>;          <span class="com">// constant</span>
+<span class="kw">let</span> isActive = <span class="kw">true</span>;         <span class="com">// boolean</span>
+<span class="kw">let</span> score;                    <span class="com">// undefined</span>
+
+age = age + <span class="num">1</span>;               <span class="com">// can be reassigned (let)</span>
+<span class="com">// PI = 5; ← Error! const cannot change</span></div>
+  </div>
+</div>
+
+<!-- B15 -->
+<div class="qcard qa-b" id="b15">
+  <div class="qcard-head"><div class="qn">15</div><div class="qtitle">What are data types?</div></div>
+  <div class="qbody">
+    <div class="tbl-wrap"><table>
+      <tr><th>Data Type</th><th>Example</th><th>Description</th></tr>
+      <tr><td>String</td><td><code>"Hello"</code>, <code>'World'</code></td><td>Text characters</td></tr>
+      <tr><td>Number</td><td><code>42</code>, <code>3.14</code></td><td>Integers and floats (one type in JS)</td></tr>
+      <tr><td>Boolean</td><td><code>true</code>, <code>false</code></td><td>Logical values</td></tr>
+      <tr><td>Null</td><td><code>null</code></td><td>Intentional absence of value</td></tr>
+      <tr><td>Undefined</td><td><code>undefined</code></td><td>Variable declared but not assigned</td></tr>
+      <tr><td>Array</td><td><code>[1, 2, 3]</code></td><td>Ordered list of values</td></tr>
+      <tr><td>Object</td><td><code>{name: "Ali"}</code></td><td>Collection of key-value pairs</td></tr>
+      <tr><td>Symbol</td><td><code>Symbol("id")</code></td><td>Unique identifier (ES6+)</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- B16 -->
+<div class="qcard qa-b" id="b16">
+  <div class="qcard-head"><div class="qn">16</div><div class="qtitle">What is a loop?</div></div>
+  <div class="qbody">
+    <p>A <strong>loop</strong> is a control structure that repeats a block of code multiple times until a condition is met.</p>
+    <div class="code-block"><span class="com">// for loop — known number of iterations</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+  <span class="fn">console.log</span>(<span class="str">"Count: "</span> + i);  <span class="com">// 0,1,2,3,4</span>
+}
+
+<span class="com">// while loop — unknown iterations</span>
+<span class="kw">let</span> x = <span class="num">0</span>;
+<span class="kw">while</span> (x &lt; <span class="num">3</span>) { <span class="fn">console.log</span>(x); x++; }
+
+<span class="com">// forEach — iterate over array</span>
+[<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>].<span class="fn">forEach</span>(item =&gt; <span class="fn">console.log</span>(item));</div>
+  </div>
+</div>
+
+<!-- B17 -->
+<div class="qcard qa-b" id="b17">
+  <div class="qcard-head"><div class="qn">17</div><div class="qtitle">What is a function?</div></div>
+  <div class="qbody">
+    <p>A <strong>function</strong> is a reusable block of code designed to perform a specific task. It is defined once and can be called (invoked) multiple times.</p>
+    <div class="code-block"><span class="com">// Named function</span>
+<span class="kw">function</span> <span class="fn">calculateArea</span>(width, height) {
+  <span class="kw">return</span> width * height;
+}
+<span class="kw">let</span> area = <span class="fn">calculateArea</span>(<span class="num">10</span>, <span class="num">5</span>);  <span class="com">// 50</span>
+
+<span class="com">// Default parameters</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name = <span class="str">"World"</span>) {
+  <span class="kw">return</span> <span class="str">`Hello, ${name}!`</span>;
+}
+<span class="fn">greet</span>();        <span class="com">// "Hello, World!"</span>
+<span class="fn">greet</span>(<span class="str">"Ali"</span>);    <span class="com">// "Hello, Ali!"</span></div>
+  </div>
+</div>
+
+<!-- B18 -->
+<div class="qcard qa-b" id="b18">
+  <div class="qcard-head"><div class="qn">18</div><div class="qtitle">What is hosting?</div></div>
+  <div class="qbody">
+    <p><strong>Web hosting</strong> is a service that provides the infrastructure (servers, storage, bandwidth) needed to store website files and make them accessible via the internet 24/7. Without hosting, a website only exists on a local computer.</p>
+    <div class="callout callout-info"><strong>Analogy:</strong> Your domain name is like your home address. Your hosting is like the physical house itself — where your belongings (website files) actually live.</div>
+  </div>
+</div>
+
+<!-- B19 -->
+<div class="qcard qa-b" id="b19">
+  <div class="qcard-head"><div class="qn">19</div><div class="qtitle">Types of hosting</div></div>
+  <div class="qbody">
+    <div class="tbl-wrap"><table>
+      <tr><th>Type</th><th>Resources</th><th>Cost</th><th>Best For</th></tr>
+      <tr><td>Shared Hosting</td><td>Shared with many sites</td><td>$1–$10/mo</td><td>Beginners, small sites</td></tr>
+      <tr><td>VPS Hosting</td><td>Dedicated virtual resources</td><td>$10–$80/mo</td><td>Growing sites, developers</td></tr>
+      <tr><td>Dedicated Server</td><td>Entire physical server</td><td>$80–$500+/mo</td><td>High-traffic sites, enterprises</td></tr>
+      <tr><td>Cloud Hosting</td><td>Distributed across servers</td><td>Pay-as-you-go</td><td>Scalable sites, startups</td></tr>
+      <tr><td>Managed WordPress</td><td>Optimized for WordPress</td><td>$15–$50/mo</td><td>WordPress-only sites</td></tr>
+      <tr><td>Reseller Hosting</td><td>Sell hosting to others</td><td>$20–$100/mo</td><td>Web agencies</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- B20 -->
+<div class="qcard qa-b" id="b20">
+  <div class="qcard-head"><div class="qn">20</div><div class="qtitle">What is domain registration?</div></div>
+  <div class="qbody">
+    <p><strong>Domain registration</strong> is the process of reserving a unique domain name (e.g., <code>mywebsite.com</code>) with a domain registrar for a specified period (typically 1 year, renewable). Domain registrars are accredited by ICANN (Internet Corporation for Assigned Names and Numbers).</p>
+    <p>Popular registrars: <strong>GoDaddy</strong>, Namecheap, Google Domains, Cloudflare, Name.com.</p>
+    <p>Common TLDs: <code>.com</code> (commercial), <code>.org</code> (organization), <code>.net</code> (network), <code>.lk</code> (Sri Lanka), <code>.edu</code> (education), <code>.gov</code> (government).</p>
+  </div>
+</div>
+
+<!-- B21 -->
+<div class="qcard qa-b" id="b21">
+  <div class="qcard-head"><div class="qn">21</div><div class="qtitle">What is DNS?</div></div>
+  <div class="qbody">
+    <p><strong>DNS (Domain Name System)</strong> translates domain names into IP addresses. When you type <code>google.com</code>, your browser queries DNS servers to find the IP address (<code>142.250.80.46</code>) of the server hosting that site.</p>
+    <p>Common DNS record types:</p>
+    <ul>
+      <li><strong>A Record</strong> — maps domain to IPv4 address</li>
+      <li><strong>AAAA Record</strong> — maps domain to IPv6 address</li>
+      <li><strong>CNAME</strong> — alias for another domain (www → mysite.com)</li>
+      <li><strong>MX Record</strong> — specifies mail servers for the domain</li>
+      <li><strong>TXT Record</strong> — text info for verification (SPF, DKIM)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- B22 -->
+<div class="qcard qa-b" id="b22">
+  <div class="qcard-head"><div class="qn">22</div><div class="qtitle">What is cloud computing?</div></div>
+  <div class="qbody">
+    <p><strong>Cloud computing</strong> is the delivery of computing services (servers, storage, databases, networking, software, analytics) over the internet ("the cloud") on a pay-as-you-go basis, rather than owning and managing physical infrastructure.</p>
+    <div class="callout callout-tip"><strong>Key Benefits:</strong> No upfront infrastructure cost · Scale up/down instantly · Access from anywhere · High availability · Automatic backups · Latest software always available.</div>
+    <p>Major providers: <strong>AWS</strong> (Amazon), <strong>Microsoft Azure</strong>, <strong>Google Cloud</strong>, <strong>DigitalOcean</strong>, <strong>Alibaba Cloud</strong>.</p>
+  </div>
+</div>
+
+<!-- B23 -->
+<div class="qcard qa-b" id="b23">
+  <div class="qcard-head"><div class="qn">23</div><div class="qtitle">What is iCloud?</div></div>
+  <div class="qbody">
+    <p><strong>iCloud</strong> is Apple's cloud computing and storage service launched in 2011. It stores data (photos, documents, contacts, app data) and syncs it seamlessly across all Apple devices (iPhone, iPad, Mac, Apple Watch).</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>iCloud Service</th><th>Description</th></tr>
+      <tr><td>iCloud Drive</td><td>File storage (like Google Drive/Dropbox)</td></tr>
+      <tr><td>iCloud Photos</td><td>Photo library synced across all devices</td></tr>
+      <tr><td>iCloud Backup</td><td>Automatic iPhone/iPad backup</td></tr>
+      <tr><td>iCloud Mail</td><td>@icloud.com email service</td></tr>
+      <tr><td>iCloud Keychain</td><td>Password manager synced across Apple devices</td></tr>
+      <tr><td>iCloud+</td><td>Paid tier: Private Relay, Hide My Email, custom domain</td></tr>
+    </table></div>
+    <p>Free storage: 5GB. Paid plans: 50GB, 200GB, 2TB.</p>
+  </div>
+</div>
+
+<!-- B24 -->
+<div class="qcard qa-b" id="b24">
+  <div class="qcard-head"><div class="qn">24</div><div class="qtitle">Advantages of cloud hosting</div></div>
+  <div class="qbody">
+    <ul>
+      <li><strong>Scalability:</strong> Instantly add resources (CPU, RAM, storage) as traffic grows</li>
+      <li><strong>High Availability:</strong> If one server fails, traffic shifts to another automatically</li>
+      <li><strong>Pay-as-you-go:</strong> Only pay for what you use — no wasted idle capacity</li>
+      <li><strong>Global CDN:</strong> Content delivered from geographically nearest server for speed</li>
+      <li><strong>No hardware management:</strong> Provider handles physical server maintenance</li>
+      <li><strong>Automatic backups:</strong> Data replicated across multiple locations</li>
+      <li><strong>Security:</strong> Enterprise-grade security managed by experts</li>
+      <li><strong>Access anywhere:</strong> Manage from any device with internet connection</li>
+    </ul>
+  </div>
+</div>
+
+<!-- B25 -->
+<div class="qcard qa-b" id="b25">
+  <div class="qcard-head"><div class="qn">25</div><div class="qtitle">What is website deployment?</div></div>
+  <div class="qbody">
+    <p><strong>Website deployment</strong> is the process of transferring a finished website from a local development environment to a web server so it is accessible to the public on the internet.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Deployment Method</th><th>How</th><th>Best For</th></tr>
+      <tr><td>FTP/SFTP Upload</td><td>Use FileZilla to upload files to server</td><td>Simple HTML sites</td></tr>
+      <tr><td>cPanel File Manager</td><td>Upload via browser-based file manager</td><td>Shared hosting users</td></tr>
+      <tr><td>Git + CI/CD</td><td>Push to GitHub → auto-deploy via GitHub Actions</td><td>Professional developers</td></tr>
+      <tr><td>Netlify/Vercel Drop</td><td>Drag-and-drop folder or connect Git repo</td><td>Static sites, React/Next.js</td></tr>
+      <tr><td>SSH + Command Line</td><td>SSH to server, pull from Git, build</td><td>VPS/dedicated server users</td></tr>
+    </table></div>
+  </div>
+</div>
+
+</main>
+<footer>
+  <span>Web Design & Hosting Exam Guide</span> · Sections A & B Complete · Continue to Part 2 for Sections C, D & E
+</footer>
+</body>
+</html>
